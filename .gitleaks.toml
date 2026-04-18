@@ -1,0 +1,28 @@
+title = "Omar Fattouh - Custom Secret Scanner"
+
+[extend]
+useDefault = true # Keep all built-in rules
+
+[[rules]]
+id = "custom-internal-token"
+description = "Detects internal company API tokens"
+regex = '(crop_token|internal_key)[_-]?[a-z0-9]{16,}'
+severity = "HIGH"
+
+[[rules]]
+id = "private-key-comment"
+description = "Detects BEGIN PRIVATE KEY blocks"
+regex = '-----BEGIN (RSA |EC )?PRIVATE KEY-----'
+severity = "CRITICAL"
+
+[[rules]]
+id = "generic-api-key"
+description = "Detects common API key patterns"
+regex = '(api[-_]?key|auth[-_]?token)[=: ]+["'']?[a-zA-Z0-9]{32,128}["'']?'
+severity = "HIGH"
+
+[[rules]]
+id = "db-connection-string"
+description = "Detects potential database connection strings"
+regex = '(mongodb|postgres|mysql|redis)://[a-zA-Z0-9_]+:[a-zA-Z0-9_]+@'
+severity = "CRITICAL"

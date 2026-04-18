@@ -1,0 +1,10 @@
+# .pre-commit-config.yaml
+repos:
+- repo: local
+  hooks:
+  - id: secrets-scanner
+    name: Secret Scanner (gitleaks)
+    entry: python3 scripts/pre_commit_scan.py
+    language: python
+    stages: [pre-commit]
+    pass_filenames: false
